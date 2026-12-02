@@ -31,9 +31,48 @@
   },
   "revisions": {},
   "checks": {
-    "latest": null,
+    "latest": {
+      "revision": null,
+      "id": "752e3eeb-feec-49bb-8a13-1ac5e5f9d3c8"
+    },
     "revisions": {},
-    "unversioned": []
+    "unversioned": [
+      {
+        "id": "752e3eeb-feec-49bb-8a13-1ac5e5f9d3c8",
+        "scope": "project",
+        "report": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\checks\\752e3eeb-feec-49bb-8a13-1ac5e5f9d3c8.json",
+        "metadata": {
+          "ok": false,
+          "browserSkipped": false,
+          "options": {
+            "samples": 9,
+            "atTransitions": false,
+            "maxIssues": 80,
+            "collapseStatic": true,
+            "tolerance": 2,
+            "timeout": 45000,
+            "cache": true,
+            "contrast": true,
+            "craft": true,
+            "strict": false,
+            "snapshots": false,
+            "safeZones": [
+              "tiktok",
+              "reels",
+              "shorts"
+            ],
+            "browserGpuMode": "auto",
+            "includeUnmounted": false
+          }
+        },
+        "createdAt": 1796188809112,
+        "contentHash": "415b7be3f11d8cfba1f1f2a8d24b55931eff29e82aa3d6c04bafc8885b7a7a15",
+        "revision": null,
+        "inputFingerprint": "02097ec63f752f4d86c8797c7fe3e12f1fac86d2ae304b687a83c3fa198b9b60",
+        "inputScope": "local-project-files",
+        "attribution": "unversioned"
+      }
+    ]
   },
   "snapshots": {
     "latest": null,

@@ -1,0 +1,488 @@
+{
+  "ok": false,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": false,
+    "errorCount": 1,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#spark\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#spark",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.1s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "composition_file_too_large",
+        "severity": "warning",
+        "message": "This HTML composition file has 432 lines. Smaller sub-compositions are easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes or layers into separate .html files under compositions/, then mount them from the parent with data-composition-src so each file stays small enough to inspect, revise, and validate independently."
+      },
+      {
+        "code": "font_family_without_font_face",
+        "severity": "error",
+        "message": "Font families used without @font-face declaration: anton, arial narrow, roboto mono. These are not in the auto-resolved font list, so the renderer cannot supply them automatically. Text will fall back to a generic font, producing incorrect typography in the video.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add @font-face { font-family: '...'; src: url('capture/assets/fonts/...woff2'); } for each font family, pointing to the captured .woff2 files, or switch to a Google Fonts family. An OS font such as PingFang SC or Hiragino Sans renders locally from the installed copy, but a cloud render has no copy and refuses it."
+      }
+    ],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 4,
+    "findings": [
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 1.111,
+        "selector": "#road-marks > span:nth-of-type(7)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": -60,
+          "top": 604,
+          "right": 70,
+          "bottom": 608,
+          "width": 130,
+          "height": 4
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "left": 60
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": -60,
+          "y": 604,
+          "width": 130,
+          "height": 4
+        },
+        "firstSeen": 1.111,
+        "lastSeen": 3.333,
+        "occurrences": 2,
+        "heldMs": 0,
+        "times": [
+          1.111,
+          3.333
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.556,
+        "selector": "#part-rear",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 773.17,
+          "top": 2130.73,
+          "right": 989.33,
+          "bottom": 2346.89,
+          "width": 216.16,
+          "height": 216.16
+        },
+        "containerSelector": "#machine > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -97.82,
+          "top": 114.18,
+          "right": 1553.38,
+          "bottom": 1042.98,
+          "width": 1651.2,
+          "height": 928.8
+        },
+        "overflow": {
+          "bottom": 1303.91
+        },
+        "dataAttributes": {
+          "data-svg-origin": "1428 1532"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 773.17,
+          "y": 2130.73,
+          "width": 216.16,
+          "height": 216.16
+        },
+        "firstSeen": 5.556,
+        "lastSeen": 16.667,
+        "occurrences": 4,
+        "heldMs": 0,
+        "times": [
+          5.556,
+          10,
+          14.444,
+          16.667
+        ]
+      },
+      {
+        "code": "container_overflow",
+        "severity": "info",
+        "time": 5.556,
+        "selector": "#part-front",
+        "message": "Element extends outside a clipping layout container.",
+        "rect": {
+          "left": 1310.67,
+          "top": 2316.93,
+          "right": 1526.83,
+          "bottom": 2533.09,
+          "width": 216.16,
+          "height": 216.16
+        },
+        "containerSelector": "#machine > svg:nth-of-type(1)",
+        "fixHint": "Resize/reposition the child or container, or mark intentional overflow with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": -97.82,
+          "top": 114.18,
+          "right": 1553.38,
+          "bottom": 1042.98,
+          "width": 1651.2,
+          "height": 928.8
+        },
+        "overflow": {
+          "bottom": 1490.11
+        },
+        "dataAttributes": {
+          "data-svg-origin": "1928 1532"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1310.67,
+          "y": 2316.93,
+          "width": 216.16,
+          "height": 216.16
+        },
+        "firstSeen": 5.556,
+        "lastSeen": 16.667,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          5.556,
+          7.778,
+          10,
+          14.444,
+          16.667
+        ]
+      },
+      {
+        "code": "panel_out_of_canvas",
+        "severity": "info",
+        "time": 10,
+        "selector": "#road-marks > span:nth-of-type(15)",
+        "message": "Painted panel extends outside the composition canvas.",
+        "rect": {
+          "left": 1900,
+          "top": 604,
+          "right": 2030,
+          "bottom": 608,
+          "width": 130,
+          "height": 4
+        },
+        "containerSelector": "#root",
+        "text": "",
+        "fixHint": "Move the panel inward, or mark intentional off-canvas animation with data-layout-allow-overflow.",
+        "containerRect": {
+          "left": 0,
+          "top": 0,
+          "right": 1920,
+          "bottom": 1080,
+          "width": 1920,
+          "height": 1080
+        },
+        "overflow": {
+          "right": 110
+        },
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1900,
+          "y": 604,
+          "width": 130,
+          "height": 4
+        },
+        "firstSeen": 10,
+        "lastSeen": 18.889,
+        "occurrences": 5,
+        "heldMs": 0,
+        "times": [
+          10,
+          12.222,
+          14.444,
+          16.667,
+          18.889
+        ]
+      }
+    ],
+    "duration": 20,
+    "samples": [
+      1.111,
+      3.333,
+      5.556,
+      7.778,
+      10,
+      12.222,
+      14.444,
+      16.667,
+      18.889
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 4,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 1.47:1; WCAG AA requires 3:1.",
+        "text": "m",
+        "fg": "rgb(251,188,4)",
+        "bg": "rgb(226,240,250)",
+        "ratio": 1.47,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(174,130,3)",
+        "large": true,
+        "selector": "div > div:nth-of-type(10) > div:nth-of-type(1) > span:nth-of-type(3)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 926.421875,
+          "y": 471.00079345703125,
+          "width": 67.9375,
+          "height": 138
+        },
+        "time": 1.111,
+        "times": [
+          1.111
+        ]
+      },
+      {
+        "code": "contrast_aa_failure",
+        "severity": "warning",
+        "message": "Contrast is 2.61:1; WCAG AA requires 3:1.",
+        "text": "n",
+        "fg": "rgb(52,168,83)",
+        "bg": "rgb(225,239,250)",
+        "ratio": 2.61,
+        "requiredRatio": 3,
+        "suggestedColor": "rgb(48,155,77)",
+        "large": true,
+        "selector": "div > div:nth-of-type(10) > div:nth-of-type(1) > span:nth-of-type(5)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1014.890625,
+          "y": 472.9751892089844,
+          "width": 44.03125,
+          "height": 138.00003051757812
+        },
+        "time": 1.111,
+        "times": [
+          1.111
+        ]
+      }
+    ],
+    "enabled": true,
+    "samples": [
+      1.111,
+      5.556,
+      10,
+      14.444,
+      18.889
+    ],
+    "checked": 14,
+    "passed": 12
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "film_silent",
+        "severity": "warning",
+        "message": "This 20 s film has no sound source (no <audio>, no <video> with sound): add a music bed and sounds on the visible actions unless the person asked for silence; see references/sound.md.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"Rear Wheel\" at 17 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Rear Wheel",
+        "selector": "#labels > text:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 554.4,
+          "y": 824.14,
+          "width": 116.71,
+          "height": 22.62
+        },
+        "time": 12.625,
+        "times": [
+          12.625,
+          12.875,
+          13,
+          13.125,
+          13.25
+        ],
+        "fontPx": 17.16,
+        "floorPx": 28,
+        "seconds": 2.75,
+        "elements": [
+          {
+            "selector": "#labels > text:nth-of-type(1)",
+            "text": "Rear Wheel",
+            "fontPx": 17.16,
+            "time": 12.625,
+            "seconds": 2.75
+          },
+          {
+            "selector": "#labels > text:nth-of-type(2)",
+            "text": "Frame",
+            "fontPx": 17.16,
+            "time": 12.875,
+            "seconds": 2.625
+          },
+          {
+            "selector": "#labels > text:nth-of-type(3)",
+            "text": "Front Wheel",
+            "fontPx": 17.16,
+            "time": 13,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#labels > text:nth-of-type(4)",
+            "text": "Body",
+            "fontPx": 17.16,
+            "time": 13.125,
+            "seconds": 2.5
+          },
+          {
+            "selector": "#labels > text:nth-of-type(5)",
+            "text": "Beak",
+            "fontPx": 17.16,
+            "time": 13.25,
+            "seconds": 2.5
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 160
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}
