@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "99115e78-6802-4a35-b063-d7ae4300747c",
-  "currentRevision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+  "currentRevision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -17,8 +17,8 @@
       "content": "C:\\Users\\10625\\.cache\\hyperframes\\history\\99115e78-6802-4a35-b063-d7ae4300747c\\blobs\\53\\53dbce1e19aa713cbb12ee0bc4d206143b45ab15e6ffbfcaa8f69572d4d24d50"
     },
     "index.html": {
-      "hash": "e870d6f680c58145d80a277104d379a136cc4f7fbff9226c711280c59e791644",
-      "content": "C:\\Users\\10625\\.cache\\hyperframes\\history\\99115e78-6802-4a35-b063-d7ae4300747c\\blobs\\e8\\e870d6f680c58145d80a277104d379a136cc4f7fbff9226c711280c59e791644"
+      "hash": "a7aa00b4a2aa3ef410a32e0093a07637c02f197a59f7f00ad5ee29e846c700c6",
+      "content": "C:\\Users\\10625\\.cache\\hyperframes\\history\\99115e78-6802-4a35-b063-d7ae4300747c\\blobs\\a7\\a7aa00b4a2aa3ef410a32e0093a07637c02f197a59f7f00ad5ee29e846c700c6"
     },
     "meta.json": {
       "hash": "6d801399039bddd4d4567ff478fffe220defca2d6208a7bb48ee7cfc59536eea",
@@ -59,12 +59,27 @@
           "after": "C:\\Users\\10625\\.cache\\hyperframes\\history\\99115e78-6802-4a35-b063-d7ae4300747c\\blobs\\e8\\e870d6f680c58145d80a277104d379a136cc4f7fbff9226c711280c59e791644"
         }
       }
+    },
+    "8a09f1a5-8157-4edf-9e10-969e429450bd": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1796190263267,
+      "endedAt": 1796190263268,
+      "files": {
+        "index.html": {
+          "before": "C:\\Users\\10625\\.cache\\hyperframes\\history\\99115e78-6802-4a35-b063-d7ae4300747c\\blobs\\e8\\e870d6f680c58145d80a277104d379a136cc4f7fbff9226c711280c59e791644",
+          "after": "C:\\Users\\10625\\.cache\\hyperframes\\history\\99115e78-6802-4a35-b063-d7ae4300747c\\blobs\\a7\\a7aa00b4a2aa3ef410a32e0093a07637c02f197a59f7f00ad5ee29e846c700c6"
+        }
+      }
     }
   },
   "checks": {
     "latest": {
-      "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
-      "id": "02ab718c-c641-4fd9-9f99-66bd2ac8531f"
+      "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+      "id": "f85117ae-da4e-4f77-841b-58749d96a325"
     },
     "revisions": {
       "acc92229-8c2c-4ad6-a8e0-d190dd02274a": [
@@ -175,6 +190,43 @@
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
+      ],
+      "8a09f1a5-8157-4edf-9e10-969e429450bd": [
+        {
+          "id": "f85117ae-da4e-4f77-841b-58749d96a325",
+          "scope": "project",
+          "report": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\checks\\f85117ae-da4e-4f77-841b-58749d96a325.json",
+          "metadata": {
+            "ok": true,
+            "browserSkipped": false,
+            "options": {
+              "samples": 9,
+              "atTransitions": false,
+              "maxIssues": 80,
+              "collapseStatic": true,
+              "tolerance": 2,
+              "timeout": 45000,
+              "cache": true,
+              "contrast": true,
+              "craft": true,
+              "strict": false,
+              "snapshots": false,
+              "safeZones": [
+                "tiktok",
+                "reels",
+                "shorts"
+              ],
+              "browserGpuMode": "auto",
+              "includeUnmounted": false
+            }
+          },
+          "createdAt": 1796190268553,
+          "contentHash": "5707754d92cae8b63cc3e30b600e85af3858e52ed173b71b23f00096582b6111",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
       ]
     },
     "unversioned": [
@@ -217,8 +269,8 @@
   },
   "snapshots": {
     "latest": {
-      "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
-      "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-6"
+      "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+      "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-6"
     },
     "revisions": {
       "e0703b64-d1e3-4af2-a3d7-ea75368c9627": [
@@ -359,6 +411,148 @@
           "contentHash": "7470ed99a9d69e865e7f8d4c13070d27f875812499e16a3e2bc68b3dcda50941",
           "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
           "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ],
+      "8a09f1a5-8157-4edf-9e10-969e429450bd": [
+        {
+          "scope": "full",
+          "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-0",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\9fa75a77-22c6-4eaa-938f-e1fba10f15aa\\frame-00-at-0.8s.png",
+          "time": 0.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796190290249,
+          "contentHash": "6b3805f84ffe82c1f68ba62f56783e3def7bbadcb0768cb52707784c1124b9a5",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-1",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\9fa75a77-22c6-4eaa-938f-e1fba10f15aa\\frame-01-at-3.8s.png",
+          "time": 3.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796190290250,
+          "contentHash": "53cc03794407599ba42ba445f0d3d0653a64ee9ec582e0e6e44ab6cf00500bc3",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-2",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\9fa75a77-22c6-4eaa-938f-e1fba10f15aa\\frame-02-at-6.5s.png",
+          "time": 6.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796190290250,
+          "contentHash": "23c3a89e97d4f1e3b739b8a0d7419f2721fbbe00189f5422b6712fad89454fc0",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-3",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\9fa75a77-22c6-4eaa-938f-e1fba10f15aa\\frame-03-at-9.5s.png",
+          "time": 9.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796190290250,
+          "contentHash": "33d5ddc776a4beda68e6ec8a2f9919057c5e9e875ac84c8cbb27fdc71444365c",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-4",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\9fa75a77-22c6-4eaa-938f-e1fba10f15aa\\frame-04-at-13.5s.png",
+          "time": 13.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796190290251,
+          "contentHash": "31b104dc5d7171397bd22c66ff76ca101c757bd12f7f184c0d1cca2cfce743d8",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-5",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\9fa75a77-22c6-4eaa-938f-e1fba10f15aa\\frame-05-at-17.5s.png",
+          "time": 17.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796190290251,
+          "contentHash": "86b6d4fc556ed8bcd98213f736960dad61015027f93bd16e7d954982cf11574b",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "01d3db8c-4a52-433d-b4d2-058841bb8db7-6",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\9fa75a77-22c6-4eaa-938f-e1fba10f15aa\\frame-06-at-19.75s.png",
+          "time": 19.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796190290251,
+          "contentHash": "aa3d394bc054f228774f0767e75e1b302bad76ede80aecb4bfa71b5684ab8bd0",
+          "revision": "8a09f1a5-8157-4edf-9e10-969e429450bd",
+          "inputFingerprint": "0e1ba8578880468fae206376fd6ac0f5def37be896936c98b6546fd6b164bab7",
           "inputScope": "local-project-files",
           "attribution": "recorded-revision"
         }
