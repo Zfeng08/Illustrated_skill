@@ -463,20 +463,20 @@
 
             <!-- ===== explode labels ===== -->
             <g id="labels">
-              <line class="exp-leader" x1="610" y1="812" x2="520" y2="860" />
-              <text class="exp-label" x="440" y="876">Rear Wheel</text>
+              <line class="exp-leader" x1="640" y1="860" x2="520" y2="890" />
+              <text class="exp-label" x="430" y="906">Rear Wheel</text>
 
-              <line class="exp-leader" x1="880" y1="620" x2="880" y2="520" />
-              <text class="exp-label" x="828" y="500">Frame</text>
+              <line class="exp-leader" x1="880" y1="680" x2="880" y2="630" />
+              <text class="exp-label" x="824" y="614">Frame</text>
 
-              <line class="exp-leader" x1="1130" y1="812" x2="1240" y2="860" />
-              <text class="exp-label" x="1250" y="876">Front Wheel</text>
+              <line class="exp-leader" x1="1140" y1="860" x2="1260" y2="890" />
+              <text class="exp-label" x="1270" y="906">Front Wheel</text>
 
-              <line class="exp-leader" x1="880" y1="470" x2="880" y2="330" />
-              <text class="exp-label" x="828" y="314">Body</text>
+              <line class="exp-leader" x1="820" y1="345" x2="820" y2="305" />
+              <text class="exp-label" x="760" y="289">Body</text>
 
-              <line class="exp-leader" x1="1100" y1="340" x2="1240" y2="240" />
-              <text class="exp-label" x="1250" y="224">Beak</text>
+              <line class="exp-leader" x1="1490" y1="125" x2="1400" y2="95" />
+              <text class="exp-label" x="1400" y="79">Beak</text>
             </g>
           </svg>
         </div>
@@ -608,9 +608,9 @@
         tl.to("#camera", { x: CAM.rideA.x, y: CAM.rideA.y, scale: CAM.rideA.scale, duration: 0.8, ease: "power2.inOut" }, 4.2);
         tl.to("#camera", { x: CAM.rideB.x, y: CAM.rideB.y, scale: CAM.rideB.scale, duration: 3.2, ease: "power1.inOut" }, 5.0);
 
-        // wheel spin — deterministic, finite repeats covering riding + final
+        // wheel spin — deterministic, finite repeats covering riding + x-ray only
         const spinCycle = 0.5;
-        const spinRepeats = Math.ceil(13 / spinCycle) - 1;
+        const spinRepeats = Math.ceil(7.0 / spinCycle) - 1;
         tl.to(
           "#rear-spin",
           { rotation: 360, duration: spinCycle, ease: "none", repeat: spinRepeats },
@@ -621,6 +621,10 @@
           { rotation: 360, duration: spinCycle, ease: "none", repeat: spinRepeats },
           4.2,
         );
+        // ground shadow appears while riding, fades during explode
+        tl.to("#shadow", { opacity: 1, duration: 0.5, ease: "power2.out" }, 4.2);
+        tl.to("#shadow", { opacity: 0.15, duration: 0.6, ease: "power2.in" }, 11.6);
+        tl.to("#shadow", { opacity: 1, duration: 0.6, ease: "power2.out" }, 16.2);
         // road marks parallax (opposite direction of pan)
         tl.fromTo(
           "#road-marks",
@@ -638,17 +642,19 @@
         /* ---------- x-ray phase (8.2 - 11.4) ---------- */
         tl.to("#camera", { x: CAM.xray.x, y: CAM.xray.y, scale: CAM.xray.scale, duration: 1.0, ease: "power2.inOut" }, 8.2);
         tl.to("#part-body", { opacity: 0.45, duration: 1.0, ease: "power2.inOut" }, 8.4);
+        tl.to("#part-frame", { opacity: 0.45, duration: 1.0, ease: "power2.inOut" }, 8.5);
         tl.to("#skel", { opacity: 1, duration: 0.9, ease: "power2.out" }, 8.6);
         // scan band sweep down through the machine
         tl.fromTo(
           "#xscan",
-          { opacity: 0, y: 200 },
-          { opacity: 0.6, y: 120, duration: 0.5, ease: "power2.out" },
+          { opacity: 0, y: 300 },
+          { opacity: 0.6, y: 100, duration: 0.6, ease: "power2.out" },
           8.7,
         );
         tl.to("#xscan", { opacity: 0, duration: 0.5, ease: "power2.in" }, 10.4);
         tl.to("#skel", { opacity: 0, duration: 0.6, ease: "power2.in" }, 11.0);
         tl.to("#part-body", { opacity: 1, duration: 0.6, ease: "power2.in" }, 11.1);
+        tl.to("#part-frame", { opacity: 1, duration: 0.6, ease: "power2.in" }, 11.1);
 
         /* ---------- explode phase (11.4 - 15.0) ---------- */
         tl.to("#camera", { x: CAM.explode.x, y: CAM.explode.y, scale: CAM.explode.scale, duration: 0.9, ease: "power2.inOut" }, 11.4);
