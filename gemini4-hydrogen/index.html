@@ -5,11 +5,9 @@
     <meta name="viewport" content="width=1920, height=1080" />
     <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
     <style>
-      /* Placeholders: replace all three with the film's own palette and display face. */
       :root {
-        --ground: #000;
-        --ink: #ffffff;
-        --font-display: sans-serif;
+        --ink: #1c2a3e;
+        --ink-soft: #5b6b80;
       }
       * {
         margin: 0;
@@ -22,40 +20,679 @@
         width: 1920px;
         height: 1080px;
         overflow: hidden;
-        background: var(--ground);
+        background: #eef6fb;
+        font-family: "Anton", "Arial Narrow", "Segoe UI", sans-serif;
       }
-      #root {
-        width: 100%;
-        height: 100%;
+
+      /* ---------- scene ---------- */
+      .scene {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: linear-gradient(160deg, #f7fbff 0%, #e6f2fb 42%, #d4e9f7 78%, #c3ddf3 100%);
+      }
+      /* atmospheric glows — solid colors at low alpha, never `transparent` */
+      .glow-l {
+        position: absolute;
+        top: -380px;
+        left: -380px;
+        width: 1280px;
+        height: 1280px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(255, 246, 224, 0.55) 0%, rgba(255, 246, 224, 0) 70%);
+        z-index: 1;
+      }
+      .glow-r {
+        position: absolute;
+        top: -260px;
+        right: -340px;
+        width: 1100px;
+        height: 1100px;
+        border-radius: 50%;
+        background: radial-gradient(circle, rgba(168, 214, 250, 0.55) 0%, rgba(168, 214, 250, 0) 70%);
+        z-index: 1;
+      }
+      /* faint blue grid texture */
+      .grid {
+        position: absolute;
+        inset: 0;
+        background-image:
+          linear-gradient(to right, rgba(66, 133, 244, 0.05) 1px, rgba(66, 133, 244, 0) 1px),
+          linear-gradient(to bottom, rgba(66, 133, 244, 0.05) 1px, rgba(66, 133, 244, 0) 1px);
+        background-size: 160px 160px;
+        z-index: 1;
+      }
+      /* ground line + parallax road marks */
+      .ground-wrap {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 210px;
+        height: 300px;
+        z-index: 2;
+      }
+      .ground-line {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        height: 3px;
+        background: linear-gradient(90deg, rgba(28, 42, 62, 0) 0%, rgba(28, 42, 62, 0.22) 12%, rgba(28, 42, 62, 0.22) 88%, rgba(28, 42, 62, 0) 100%);
+      }
+      .road-marks {
+        position: absolute;
+        left: -1920px;
+        top: 34px;
+        width: 5760px;
+        height: 20px;
         display: flex;
-        align-items: center;
-        justify-content: center;
-        font-family: var(--font-display);
+        gap: 180px;
       }
-      #title {
-        color: var(--ink);
-        font-size: 72px;
-        font-weight: 600;
+      .road-marks span {
+        width: 130px;
+        height: 4px;
+        border-radius: 4px;
+        background: rgba(28, 42, 62, 0.16);
+      }
+
+      /* ---------- camera (the only moving frame) ---------- */
+      #camera {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 1920px;
+        height: 1080px;
+        z-index: 3;
+        will-change: transform;
+      }
+
+      /* ---------- machine ---------- */
+      #machine {
+        width: 1920px;
+        height: 1080px;
+      }
+      #machine svg {
+        display: block;
+      }
+      /* component groups for explode animation */
+      .part {
+        transform-box: fill-box;
+      }
+
+      /* skeleton x-ray layer */
+      .skeleton {
+        opacity: 0;
+      }
+      .x-scan {
+        opacity: 0;
+      }
+
+      /* explode labels */
+      .exp-label {
+        opacity: 0;
+        font-family: "Roboto Mono", ui-monospace, monospace;
+        font-size: 22px;
+        font-weight: 700;
+        fill: var(--ink-soft);
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+      .exp-leader {
+        opacity: 0;
+        stroke: rgba(28, 42, 62, 0.35);
+        stroke-width: 1.5;
+        fill: none;
+        stroke-dasharray: 5 5;
+      }
+
+      /* ---------- overlays ---------- */
+      .overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 10;
+        pointer-events: none;
+      }
+
+      /* sparkle logo */
+      .spark-svg {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: 150px;
+        height: 150px;
+        margin-left: -75px;
+        margin-top: -75px;
+        opacity: 0;
+      }
+      .wordmark {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        display: flex;
+        white-space: nowrap;
+        opacity: 0;
+      }
+      .wordmark span {
+        display: inline-block;
+        font-size: 92px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        color: #1c2a3e;
+        opacity: 0;
+      }
+
+      /* final title */
+      #title-block {
+        position: absolute;
+        top: 210px;
+        left: 0;
+        right: 0;
+        text-align: center;
+        opacity: 0;
+      }
+      #title-block .t1 {
+        font-size: 120px;
+        font-weight: 700;
         letter-spacing: -0.03em;
+        color: #1c2a3e;
+        line-height: 1;
+      }
+      #title-block .t2 {
+        margin-top: 18px;
+        font-family: "Roboto Mono", ui-monospace, monospace;
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: 0.34em;
+        text-transform: uppercase;
+        color: #5b6b80;
+      }
+      #title-block .t2 b {
+        font-weight: 800;
+        color: #1a73e8;
+      }
+
+      /* corner registration marks — produced, not generated */
+      .reg {
+        position: absolute;
+        width: 46px;
+        height: 46px;
+        opacity: 0.5;
+        z-index: 9;
+      }
+      .reg::before,
+      .reg::after {
+        content: "";
+        position: absolute;
+        background: #1c2a3e;
+      }
+      .reg::before {
+        width: 46px;
+        height: 2px;
+        top: 0;
+        left: 0;
+      }
+      .reg::after {
+        width: 2px;
+        height: 46px;
+        top: 0;
+        left: 0;
+      }
+      .reg.tr {
+        right: 64px;
+        top: 56px;
+      }
+      .reg.bl {
+        left: 64px;
+        bottom: 48px;
+      }
+      .reg.tr::before,
+      .reg.tr::after {
+        right: 0;
+        left: auto;
+      }
+      .reg.bl::before,
+      .reg.bl::after {
+        left: 0;
+        right: auto;
+        bottom: 0;
+        top: auto;
+      }
+
+      /* ambient floating motes */
+      .mote {
+        position: absolute;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: rgba(26, 115, 232, 0.4);
+        opacity: 0;
+        z-index: 2;
       }
     </style>
   </head>
   <body>
     <div
       id="root"
+      class="scene clip"
       data-composition-id="main"
       data-start="0"
-      data-duration="10"
+      data-duration="20"
       data-width="1920"
       data-height="1080"
     >
-      <h1 id="title" class="clip" data-start="0" data-duration="10" data-track-index="0">Title</h1>
+      <!-- background layers -->
+      <div class="glow-l"></div>
+      <div class="glow-r"></div>
+      <div class="grid"></div>
+      <div class="ground-wrap">
+        <div class="ground-line"></div>
+        <div class="road-marks" id="road-marks">
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+          <span></span><span></span><span></span><span></span><span></span>
+        </div>
+      </div>
+
+      <!-- floating motes -->
+      <div class="mote" id="m1" style="top: 300px; left: 150px;"></div>
+      <div class="mote" id="m2" style="top: 520px; left: 1650px;"></div>
+      <div class="mote" id="m3" style="top: 700px; left: 320px;"></div>
+      <div class="mote" id="m4" style="top: 240px; left: 1420px;"></div>
+
+      <!-- CAMERA -->
+      <div id="camera">
+        <div id="machine">
+          <svg viewBox="0 0 1920 1080" width="1920" height="1080">
+            <defs>
+              <linearGradient id="bodyGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="60%" stop-color="#eef5fb" />
+                <stop offset="100%" stop-color="#dbe9f5" />
+              </linearGradient>
+              <linearGradient id="beakGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffab4c" />
+                <stop offset="100%" stop-color="#fb8c00" />
+              </linearGradient>
+              <radialGradient id="glowBlue" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0%" stop-color="#1a73e8" stop-opacity="0.45" />
+                <stop offset="100%" stop-color="#1a73e8" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+
+            <!-- shadow under machine -->
+            <ellipse cx="880" cy="812" rx="330" ry="26" fill="rgba(28,42,62,0.10)" />
+
+            <!-- ===== skeleton (x-ray, revealed later) ===== -->
+            <g class="skeleton" id="skel">
+              <!-- spine + ribs of body -->
+              <path d="M 700 560 C 780 538, 900 524, 1010 534" stroke="#1a73e8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.9" />
+              <path d="M 740 556 L 740 600" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+              <path d="M 800 544 L 800 596" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+              <path d="M 860 538 L 860 598" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+              <path d="M 920 536 L 920 600" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+              <!-- tail struts -->
+              <path d="M 690 562 C 640 558, 600 572, 568 596" stroke="#1a73e8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8" />
+              <!-- neck core -->
+              <path d="M 1000 536 C 1040 480, 1062 430, 1072 386" stroke="#1a73e8" stroke-width="5" fill="none" stroke-linecap="round" opacity="0.9" />
+              <!-- head core -->
+              <circle cx="1120" cy="348" r="30" fill="none" stroke="#1a73e8" stroke-width="4" opacity="0.85" />
+              <circle cx="1120" cy="348" r="8" fill="#1a73e8" opacity="0.9" />
+              <!-- beak core -->
+              <path d="M 1150 356 L 1330 388" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+              <!-- wing bones -->
+              <path d="M 905 560 C 880 600, 860 640, 850 672" stroke="#1a73e8" stroke-width="4" fill="none" stroke-linecap="round" opacity="0.8" />
+              <!-- leg cylinders -->
+              <path d="M 848 660 L 848 762" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+              <path d="M 928 656 L 928 760" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.8" />
+              <!-- bike internal frame tubes -->
+              <path d="M 880 700 L 760 812" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+              <path d="M 880 700 L 1010 812" stroke="#1a73e8" stroke-width="4" stroke-linecap="round" opacity="0.75" />
+              <circle cx="880" cy="700" r="14" fill="none" stroke="#1a73e8" stroke-width="4" opacity="0.85" />
+              <circle cx="760" cy="812" r="12" fill="none" stroke="#1a73e8" stroke-width="4" opacity="0.8" />
+              <circle cx="1010" cy="812" r="12" fill="none" stroke="#1a73e8" stroke-width="4" opacity="0.8" />
+              <!-- glow wash behind skeleton -->
+              <ellipse cx="880" cy="560" rx="300" ry="150" fill="url(#glowBlue)" opacity="0.6" />
+            </g>
+
+            <!-- ===== x-ray scan band ===== -->
+            <rect class="x-scan" id="xscan" x="500" y="200" width="240" height="700" fill="url(#glowBlue)" opacity="0.5" />
+
+            <!-- ===== REAR WHEEL ===== -->
+            <g class="part" id="part-rear" style="transform-origin: 760px 812px;">
+              <g id="rear-spin" style="transform-origin: 760px 812px;">
+                <circle cx="760" cy="812" r="92" fill="#ffffff" stroke="#1c2a3e" stroke-width="6" />
+                <circle cx="760" cy="812" r="80" fill="none" stroke="#e3ecf5" stroke-width="5" />
+                <g stroke="#b9c6d4" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="760" y1="722" x2="760" y2="902" />
+                  <line x1="670" y1="812" x2="850" y2="812" />
+                  <line x1="692" y1="744" x2="828" y2="880" />
+                  <line x1="828" y1="744" x2="692" y2="880" />
+                  <line x1="692" y1="880" x2="828" y2="744" />
+                </g>
+                <circle cx="760" cy="812" r="16" fill="#1c2a3e" />
+                <circle cx="760" cy="812" r="6" fill="#1a73e8" />
+              </g>
+            </g>
+
+            <!-- ===== BIKE FRAME ===== -->
+            <g class="part" id="part-frame" style="transform-origin: 880px 700px;">
+              <line x1="760" y1="812" x2="880" y2="700" stroke="#1c2a3e" stroke-width="10" stroke-linecap="round" />
+              <line x1="880" y1="700" x2="1010" y2="812" stroke="#1c2a3e" stroke-width="10" stroke-linecap="round" />
+              <line x1="880" y1="700" x2="848" y2="662" stroke="#1c2a3e" stroke-width="9" stroke-linecap="round" />
+              <line x1="848" y1="662" x2="1010" y2="812" stroke="#1c2a3e" stroke-width="9" stroke-linecap="round" />
+              <line x1="848" y1="662" x2="980" y2="630" stroke="#1c2a3e" stroke-width="8" stroke-linecap="round" />
+              <!-- seat post + saddle -->
+              <line x1="848" y1="662" x2="832" y2="600" stroke="#1c2a3e" stroke-width="8" stroke-linecap="round" />
+              <path d="M 788 596 C 800 584, 856 584, 872 596 C 858 606, 806 606, 788 596 Z" fill="#1c2a3e" />
+              <!-- pedal crank + pedals -->
+              <line x1="880" y1="700" x2="960" y2="690" stroke="#1c2a3e" stroke-width="7" stroke-linecap="round" />
+              <rect x="948" y="683" width="26" height="9" rx="3" fill="#1c2a3e" />
+              <line x1="880" y1="700" x2="800" y2="690" stroke="#1c2a3e" stroke-width="7" stroke-linecap="round" />
+              <rect x="776" y="683" width="26" height="9" rx="3" fill="#1c2a3e" />
+              <circle cx="880" cy="700" r="13" fill="#1c2a3e" />
+            </g>
+
+            <!-- ===== FRONT WHEEL ===== -->
+            <g class="part" id="part-front" style="transform-origin: 1010px 812px;">
+              <g id="front-spin" style="transform-origin: 1010px 812px;">
+                <circle cx="1010" cy="812" r="92" fill="#1a73e8" stroke="#1c2a3e" stroke-width="6" />
+                <circle cx="1010" cy="812" r="80" fill="none" stroke="rgba(255,255,255,0.5)" stroke-width="5" />
+                <g stroke="#cfe3ff" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="1010" y1="722" x2="1010" y2="902" />
+                  <line x1="920" y1="812" x2="1100" y2="812" />
+                  <line x1="942" y1="744" x2="1078" y2="880" />
+                  <line x1="1078" y1="744" x2="942" y2="880" />
+                  <line x1="942" y1="880" x2="1078" y2="744" />
+                </g>
+                <circle cx="1010" cy="812" r="16" fill="#1c2a3e" />
+                <circle cx="1010" cy="812" r="6" fill="#ffffff" />
+              </g>
+            </g>
+
+            <!-- ===== PELICAN BODY + LEG ===== -->
+            <g class="part" id="part-body" style="transform-origin: 880px 560px;">
+              <!-- legs (mechanical cylinders, behind body front) -->
+              <line x1="848" y1="662" x2="848" y2="762" stroke="#2a3b52" stroke-width="14" stroke-linecap="round" />
+              <circle cx="848" cy="668" r="9" fill="#1c2a3e" />
+              <line x1="928" y1="656" x2="928" y2="760" stroke="#2a3b52" stroke-width="14" stroke-linecap="round" />
+              <circle cx="928" cy="662" r="9" fill="#1c2a3e" />
+              <!-- feet on pedals -->
+              <ellipse cx="813" cy="688" rx="30" ry="8" fill="#1c2a3e" />
+              <ellipse cx="961" cy="683" rx="30" ry="8" fill="#1c2a3e" />
+              <!-- body -->
+              <path d="M 660 596 C 640 556, 668 508, 724 496 C 800 480, 930 480, 1010 500 C 1078 516, 1108 560, 1090 596 C 1040 628, 720 630, 660 596 Z" fill="url(#bodyGrad)" stroke="#1c2a3e" stroke-width="5" />
+              <!-- panel lines -->
+              <path d="M 700 548 C 780 530, 920 524, 1030 544" stroke="#2a3b52" stroke-width="2" fill="none" opacity="0.55" />
+              <path d="M 720 586 C 800 600, 900 602, 1000 588" stroke="#2a3b52" stroke-width="2" fill="none" opacity="0.45" />
+              <!-- bolts -->
+              <circle cx="760" cy="520" r="6" fill="#1c2a3e" />
+              <circle cx="950" cy="520" r="6" fill="#1c2a3e" />
+              <!-- wing (folded plates) -->
+              <path d="M 905 558 C 870 600, 848 640, 838 678 C 884 668, 920 638, 940 604 C 930 586, 920 568, 905 558 Z" fill="#dfe9f4" stroke="#1c2a3e" stroke-width="4" />
+              <path d="M 886 600 C 896 622, 912 640, 926 654" stroke="#2a3b52" stroke-width="2" fill="none" opacity="0.6" />
+              <path d="M 866 622 C 876 640, 892 654, 904 664" stroke="#2a3b52" stroke-width="2" fill="none" opacity="0.5" />
+            </g>
+
+            <!-- ===== PELICAN NECK + HEAD + BEAK ===== -->
+            <g class="part" id="part-neck" style="transform-origin: 1000px 520px;">
+              <!-- neck tube -->
+              <path d="M 1002 538 C 1038 486, 1062 438, 1072 392 L 1108 392 C 1094 446, 1074 506, 1044 546 Z" fill="url(#bodyGrad)" stroke="#1c2a3e" stroke-width="5" />
+              <path d="M 1020 524 C 1046 480, 1066 440, 1076 402" stroke="#2a3b52" stroke-width="2" fill="none" opacity="0.5" />
+              <!-- head -->
+              <circle cx="1120" cy="352" r="44" fill="url(#bodyGrad)" stroke="#1c2a3e" stroke-width="5" />
+              <!-- mechanical eye -->
+              <circle cx="1138" cy="344" r="13" fill="#1c2a3e" />
+              <circle cx="1142" cy="340" r="5" fill="#ffffff" />
+              <!-- beak upper -->
+              <path d="M 1152 352 C 1230 340, 1300 352, 1348 380 L 1160 372 Z" fill="url(#beakGrad)" stroke="#1c2a3e" stroke-width="4" />
+              <!-- beak lower + pouch -->
+              <path d="M 1160 372 C 1240 392, 1306 420, 1348 384 C 1352 446, 1300 486, 1210 474 C 1176 468, 1152 438, 1156 398 Z" fill="#ff9d2e" stroke="#1c2a3e" stroke-width="4" />
+              <!-- pouch seam -->
+              <path d="M 1170 396 C 1240 414, 1300 434, 1332 410" stroke="#e6760a" stroke-width="2" fill="none" opacity="0.7" />
+              <!-- throat bolt -->
+              <circle cx="1150" cy="386" r="5" fill="#1c2a3e" />
+            </g>
+
+            <!-- ===== explode labels ===== -->
+            <g id="labels">
+              <line class="exp-leader" x1="610" y1="812" x2="520" y2="860" />
+              <text class="exp-label" x="440" y="876">Rear Wheel</text>
+
+              <line class="exp-leader" x1="880" y1="620" x2="880" y2="520" />
+              <text class="exp-label" x="828" y="500">Frame</text>
+
+              <line class="exp-leader" x1="1130" y1="812" x2="1240" y2="860" />
+              <text class="exp-label" x="1250" y="876">Front Wheel</text>
+
+              <line class="exp-leader" x1="880" y1="470" x2="880" y2="330" />
+              <text class="exp-label" x="828" y="314">Body</text>
+
+              <line class="exp-leader" x1="1100" y1="340" x2="1240" y2="240" />
+              <text class="exp-label" x="1250" y="224">Beak</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+
+      <!-- overlays -->
+      <div class="overlay">
+        <!-- sparkle logo -->
+        <svg class="spark-svg" id="spark" viewBox="0 0 100 100">
+          <g id="spark-star">
+            <path d="M50 8 L58 42 L92 50 L58 58 L50 92 L42 58 L8 50 L42 42 Z" fill="#1a73e8" />
+            <path d="M50 26 L55 44 L74 50 L55 56 L50 74 L45 56 L26 50 L45 44 Z" fill="#ea4335" />
+          </g>
+          <circle cx="50" cy="50" r="6" fill="#fbbc04" />
+          <circle cx="22" cy="28" r="3" fill="#34a853" />
+          <circle cx="78" cy="24" r="2.5" fill="#ea4335" />
+          <circle cx="24" cy="76" r="2.5" fill="#1a73e8" />
+          <circle cx="76" cy="78" r="3" fill="#fbbc04" />
+        </svg>
+        <div class="wordmark" id="wordmark">
+          <span style="color:#4285F4;">G</span><span style="color:#ea4335;">e</span><span style="color:#fbbc04;">m</span><span style="color:#4285F4;">i</span><span style="color:#34a853;">n</span><span style="color:#ea4335;">i</span>
+        </div>
+
+        <!-- final title -->
+        <div id="title-block">
+          <div class="t1">Gemini</div>
+          <div class="t2">4 <b>Hydrogen</b></div>
+        </div>
+      </div>
+
+      <!-- registration marks -->
+      <div class="reg tr"></div>
+      <div class="reg bl"></div>
+
+      <script>
+        window.__timelines = window.__timelines || {};
+        const tl = gsap.timeline({ paused: true });
+
+        /* ---------- camera keyframes (x, y, scale) ---------- */
+        const CAM = {
+          // tight on sparkle, center
+          logo: { x: 0, y: 0, scale: 1 },
+          // close on machine body for assembly
+          build: { x: 400, y: 60, scale: 1.18 },
+          // riding: medium, left -> right pan
+          rideA: { x: -260, y: 40, scale: 0.86 },
+          rideB: { x: 240, y: 40, scale: 0.86 },
+          // x-ray: centered medium
+          xray: { x: 0, y: -20, scale: 0.95 },
+          // explode: full machine, a bit back
+          explode: { x: 0, y: 40, scale: 0.78 },
+          // hero final
+          hero: { x: 0, y: 20, scale: 0.9 },
+        };
+
+        /* ---------- logo phase (0 - 2.4) ---------- */
+        tl.fromTo(
+          "#spark",
+          { scale: 0.2, opacity: 0, rotation: -120 },
+          { scale: 1, opacity: 1, rotation: 0, duration: 0.55, ease: "back.out(1.8)" },
+          0.1,
+        );
+        tl.to("#camera", { x: CAM.logo.x, y: CAM.logo.y, scale: CAM.logo.scale, duration: 0.2, ease: "none" }, 0);
+
+        const letters = document.querySelectorAll("#wordmark span");
+        letters.forEach((el, i) => {
+          tl.fromTo(
+            el,
+            { y: 26, opacity: 0, filter: "blur(8px)" },
+            { y: 0, opacity: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" },
+            0.55 + i * 0.09,
+          );
+        });
+        tl.fromTo(
+          "#wordmark",
+          { opacity: 0 },
+          { opacity: 1, duration: 0.2, ease: "none" },
+          0.5,
+        );
+        // sparkle + wordmark lift out as camera pulls to machine
+        tl.to(
+          "#spark",
+          { y: -90, opacity: 0, scale: 0.8, duration: 0.5, ease: "power2.in" },
+          1.9,
+        );
+        tl.to(
+          "#wordmark",
+          { y: -60, opacity: 0, duration: 0.5, ease: "power2.in" },
+          1.95,
+        );
+
+        /* ---------- camera pulls to build shot (2.0 - 3.2) ---------- */
+        tl.to("#camera", { x: CAM.build.x, y: CAM.build.y, scale: CAM.build.scale, duration: 1.2, ease: "power3.inOut" }, 2.0);
+
+        /* ---------- assembly: line drawing of machine (2.2 - 4.2) ---------- */
+        // wheels fade + scale in
+        tl.fromTo(
+          "#part-rear",
+          { opacity: 0, scale: 0.6 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" },
+          2.25,
+        );
+        tl.fromTo(
+          "#part-front",
+          { opacity: 0, scale: 0.6 },
+          { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.6)" },
+          2.4,
+        );
+        tl.fromTo(
+          "#part-frame",
+          { opacity: 0, scaleX: 0.2 },
+          { opacity: 1, scaleX: 1, duration: 0.6, ease: "power3.out" },
+          2.6,
+        );
+        tl.fromTo(
+          "#part-body",
+          { opacity: 0, y: -30 },
+          { opacity: 1, y: 0, duration: 0.6, ease: "power3.out" },
+          2.9,
+        );
+        tl.fromTo(
+          "#part-neck",
+          { opacity: 0, y: -26, rotation: -8 },
+          { opacity: 1, y: 0, rotation: 0, duration: 0.6, ease: "power3.out" },
+          3.2,
+        );
+
+        /* ---------- riding phase (4.2 - 8.2): camera pans, wheels spin ---------- */
+        tl.to("#camera", { x: CAM.rideA.x, y: CAM.rideA.y, scale: CAM.rideA.scale, duration: 0.8, ease: "power2.inOut" }, 4.2);
+        tl.to("#camera", { x: CAM.rideB.x, y: CAM.rideB.y, scale: CAM.rideB.scale, duration: 3.2, ease: "power1.inOut" }, 5.0);
+
+        // wheel spin — deterministic, finite repeats covering riding + final
+        const spinCycle = 0.5;
+        const spinRepeats = Math.ceil(13 / spinCycle) - 1;
+        tl.to(
+          "#rear-spin",
+          { rotation: 360, duration: spinCycle, ease: "none", repeat: spinRepeats },
+          4.2,
+        );
+        tl.to(
+          "#front-spin",
+          { rotation: 360, duration: spinCycle, ease: "none", repeat: spinRepeats },
+          4.2,
+        );
+        // road marks parallax (opposite direction of pan)
+        tl.fromTo(
+          "#road-marks",
+          { x: 0 },
+          { x: -520, duration: 4.2, ease: "none" },
+          4.2,
+        );
+        // gentle machine rock while riding
+        tl.to(
+          "#machine",
+          { y: -10, duration: 0.5, yoyo: true, repeat: 5, ease: "sine.inOut" },
+          4.4,
+        );
+
+        /* ---------- x-ray phase (8.2 - 11.4) ---------- */
+        tl.to("#camera", { x: CAM.xray.x, y: CAM.xray.y, scale: CAM.xray.scale, duration: 1.0, ease: "power2.inOut" }, 8.2);
+        tl.to("#part-body", { opacity: 0.45, duration: 1.0, ease: "power2.inOut" }, 8.4);
+        tl.to("#skel", { opacity: 1, duration: 0.9, ease: "power2.out" }, 8.6);
+        // scan band sweep down through the machine
+        tl.fromTo(
+          "#xscan",
+          { opacity: 0, y: 200 },
+          { opacity: 0.6, y: 120, duration: 0.5, ease: "power2.out" },
+          8.7,
+        );
+        tl.to("#xscan", { opacity: 0, duration: 0.5, ease: "power2.in" }, 10.4);
+        tl.to("#skel", { opacity: 0, duration: 0.6, ease: "power2.in" }, 11.0);
+        tl.to("#part-body", { opacity: 1, duration: 0.6, ease: "power2.in" }, 11.1);
+
+        /* ---------- explode phase (11.4 - 15.0) ---------- */
+        tl.to("#camera", { x: CAM.explode.x, y: CAM.explode.y, scale: CAM.explode.scale, duration: 0.9, ease: "power2.inOut" }, 11.4);
+        // components drift to exploded offsets
+        tl.to("#part-rear", { x: -150, y: 110, duration: 1.1, ease: "power3.out" }, 11.6);
+        tl.to("#part-front", { x: 150, y: 110, duration: 1.1, ease: "power3.out" }, 11.75);
+        tl.to("#part-frame", { y: 60, duration: 1.1, ease: "power3.out" }, 11.6);
+        tl.to("#part-body", { x: -60, y: -150, duration: 1.1, ease: "power3.out" }, 11.8);
+        tl.to("#part-neck", { x: 130, y: -190, rotation: -10, duration: 1.1, ease: "power3.out" }, 11.9);
+        // labels + leaders
+        tl.to(".exp-leader, .exp-label", { opacity: 1, duration: 0.5, ease: "power2.out", stagger: 0.08 }, 12.4);
+
+        /* ---------- reassemble (15.0 - 16.6) ---------- */
+        tl.to("#camera", { x: CAM.hero.x, y: CAM.hero.y, scale: CAM.hero.scale, duration: 1.0, ease: "power3.inOut" }, 15.0);
+        tl.to(".exp-leader, .exp-label", { opacity: 0, duration: 0.35, ease: "power2.in", stagger: 0.04 }, 15.0);
+        tl.to("#part-rear", { x: 0, y: 0, duration: 1.2, ease: "power3.inOut" }, 15.1);
+        tl.to("#part-front", { x: 0, y: 0, duration: 1.2, ease: "power3.inOut" }, 15.15);
+        tl.to("#part-frame", { y: 0, duration: 1.2, ease: "power3.inOut" }, 15.1);
+        tl.to("#part-body", { x: 0, y: 0, duration: 1.2, ease: "power3.inOut" }, 15.2);
+        tl.to("#part-neck", { x: 0, y: 0, rotation: 0, duration: 1.2, ease: "power3.inOut" }, 15.25);
+
+        /* ---------- finale title (16.4 - 19.6) ---------- */
+        tl.fromTo(
+          "#title-block",
+          { opacity: 0, y: 40, filter: "blur(12px)" },
+          { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.9, ease: "power3.out" },
+          16.6,
+        );
+        // a soft sparkle echo near title
+        tl.fromTo(
+          "#spark",
+          { scale: 0.3, opacity: 0, x: 380, y: -260, rotation: 0 },
+          { scale: 1, opacity: 0.9, x: 380, y: -260, rotation: 40, duration: 0.7, ease: "back.out(1.6)" },
+          17.0,
+        );
+        // hold, gentle ambient on machine
+        tl.to("#machine", { y: -14, duration: 1.4, yoyo: true, repeat: 1, ease: "sine.inOut" }, 17.6);
+
+        /* ---------- ambient motes ---------- */
+        tl.to("#m1", { opacity: 0.6, y: -40, duration: 4, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.0);
+        tl.to("#m2", { opacity: 0.5, y: -50, duration: 5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 1.5);
+        tl.to("#m3", { opacity: 0.6, y: -36, duration: 4.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.0);
+        tl.to("#m4", { opacity: 0.5, y: -46, duration: 5.5, ease: "sine.inOut", yoyo: true, repeat: 3 }, 2.5);
+
+        /* ---------- registration marks ---------- */
+        tl.to(".reg", { opacity: 0.5, duration: 0.6, ease: "power2.out" }, 16.6);
+
+        window.__timelines["main"] = tl;
+        tl.seek(0);
+      </script>
     </div>
-    <script>
-      const tl = gsap.timeline({ paused: true });
-      // Example: tl.fromTo("#title", { opacity: 0, filter: "blur(8px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" }, 0);
-      window.__timelines["main"] = tl;
-      tl.seek(0);
-    </script>
   </body>
 </html>
