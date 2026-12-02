@@ -326,7 +326,7 @@
             </defs>
 
             <!-- shadow under machine -->
-            <ellipse cx="880" cy="812" rx="330" ry="26" fill="rgba(28,42,62,0.10)" />
+            <ellipse id="shadow" cx="880" cy="812" rx="330" ry="26" fill="rgba(28,42,62,0.10)" style="opacity: 0;" />
 
             <!-- ===== skeleton (x-ray, revealed later) ===== -->
             <g class="skeleton" id="skel">
@@ -450,11 +450,13 @@
               <circle cx="1138" cy="344" r="13" fill="#1c2a3e" />
               <circle cx="1142" cy="340" r="5" fill="#ffffff" />
               <!-- beak upper -->
-              <path d="M 1152 352 C 1230 340, 1300 352, 1348 380 L 1160 372 Z" fill="url(#beakGrad)" stroke="#1c2a3e" stroke-width="4" />
+              <path d="M 1150 344 C 1240 332, 1345 342, 1455 374 L 1162 366 Z" fill="url(#beakGrad)" stroke="#1c2a3e" stroke-width="4" />
+              <!-- upper ridge -->
+              <path d="M 1162 352 C 1248 342, 1352 352, 1448 376" stroke="#e6760a" stroke-width="2" fill="none" opacity="0.8" />
               <!-- beak lower + pouch -->
-              <path d="M 1160 372 C 1240 392, 1306 420, 1348 384 C 1352 446, 1300 486, 1210 474 C 1176 468, 1152 438, 1156 398 Z" fill="#ff9d2e" stroke="#1c2a3e" stroke-width="4" />
+              <path d="M 1162 366 C 1252 388, 1362 414, 1455 392 C 1466 458, 1378 516, 1214 500 C 1176 491, 1152 448, 1156 400 Z" fill="#ff9d2e" stroke="#1c2a3e" stroke-width="4" />
               <!-- pouch seam -->
-              <path d="M 1170 396 C 1240 414, 1300 434, 1332 410" stroke="#e6760a" stroke-width="2" fill="none" opacity="0.7" />
+              <path d="M 1172 394 C 1246 412, 1340 436, 1428 414" stroke="#e6760a" stroke-width="2" fill="none" opacity="0.7" />
               <!-- throat bolt -->
               <circle cx="1150" cy="386" r="5" fill="#1c2a3e" />
             </g>
