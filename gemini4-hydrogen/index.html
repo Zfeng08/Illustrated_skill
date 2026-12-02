@@ -117,7 +117,11 @@
       }
       /* component groups for explode animation */
       .part {
-        transform-box: fill-box;
+        transform-box: view-box;
+      }
+      #rear-spin,
+      #front-spin {
+        transform-box: view-box;
       }
 
       /* skeleton x-ray layer */
@@ -132,7 +136,7 @@
       .exp-label {
         opacity: 0;
         font-family: "Roboto Mono", ui-monospace, monospace;
-        font-size: 22px;
+        font-size: 36px;
         font-weight: 700;
         fill: var(--ink-soft);
         letter-spacing: 0.08em;
@@ -288,7 +292,7 @@
       <div class="grid"></div>
       <div class="ground-wrap">
         <div class="ground-line"></div>
-        <div class="road-marks" id="road-marks">
+        <div class="road-marks" id="road-marks" data-layout-allow-overflow>
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
           <span></span><span></span><span></span><span></span><span></span>
