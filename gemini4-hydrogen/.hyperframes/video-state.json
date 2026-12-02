@@ -216,8 +216,154 @@
     ]
   },
   "snapshots": {
-    "latest": null,
-    "revisions": {},
+    "latest": {
+      "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+      "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-6"
+    },
+    "revisions": {
+      "e0703b64-d1e3-4af2-a3d7-ea75368c9627": [
+        {
+          "scope": "full",
+          "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-0",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\f4506d5d-d94c-494f-b18f-b7eba6ba1e62\\frame-00-at-0.8s.png",
+          "time": 0.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796189549825,
+          "contentHash": "72ef2c273340421927fedf3c33ffa1d75e51d121f37811c7e50ed65b60ab45a0",
+          "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+          "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-1",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\f4506d5d-d94c-494f-b18f-b7eba6ba1e62\\frame-01-at-3.8s.png",
+          "time": 3.8,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796189549825,
+          "contentHash": "089470226f51ca193ebfd3151dc1285f2b2cb9884c3bef2055b3066b15fd3481",
+          "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+          "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-2",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\f4506d5d-d94c-494f-b18f-b7eba6ba1e62\\frame-02-at-5.5s.png",
+          "time": 5.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796189549826,
+          "contentHash": "73cb43c7d19569b57701d7c86939892567e48207af5c3e8bf086930624419069",
+          "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+          "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-3",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\f4506d5d-d94c-494f-b18f-b7eba6ba1e62\\frame-03-at-9.5s.png",
+          "time": 9.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796189549826,
+          "contentHash": "8891034810dae7e3487496a910c431bb0344fc1b956a47aa1cf86eb850b1d8a1",
+          "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+          "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-4",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\f4506d5d-d94c-494f-b18f-b7eba6ba1e62\\frame-04-at-13s.png",
+          "time": 13,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796189549826,
+          "contentHash": "0292a44ef22567e1963b2cad5c5c6697c2cc429b1912ee23605843ff9364f6e3",
+          "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+          "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-5",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\f4506d5d-d94c-494f-b18f-b7eba6ba1e62\\frame-05-at-17.5s.png",
+          "time": 17.5,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796189549826,
+          "contentHash": "05d45b6b35386be7308730217492ecb0ae3cff9764dfc8726f6ba4995ca4fa91",
+          "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+          "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        },
+        {
+          "scope": "full",
+          "id": "a8866db6-25ee-4fb9-9a43-4fefe62ff8ed-6",
+          "image": "C:\\Users\\10625\\Desktop\\Illustrated_skill\\gemini4-hydrogen\\.hyperframes\\artifacts\\snapshots\\f4506d5d-d94c-494f-b18f-b7eba6ba1e62\\frame-06-at-19.75s.png",
+          "time": 19.75,
+          "metadata": {
+            "width": 1920,
+            "height": 1080,
+            "zoomScale": 1,
+            "browserGpuMode": "auto",
+            "warnings": [],
+            "partial": false
+          },
+          "createdAt": 1796189549826,
+          "contentHash": "7470ed99a9d69e865e7f8d4c13070d27f875812499e16a3e2bc68b3dcda50941",
+          "revision": "e0703b64-d1e3-4af2-a3d7-ea75368c9627",
+          "inputFingerprint": "c3ac9cde65d8481ca297300fcb4ed69c5cd7b159bf55c3e75177140e910f6397",
+          "inputScope": "local-project-files",
+          "attribution": "recorded-revision"
+        }
+      ]
+    },
     "unversioned": []
   }
 }
